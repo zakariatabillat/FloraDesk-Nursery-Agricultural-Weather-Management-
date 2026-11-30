@@ -1,8 +1,5 @@
-
-
 /* ---------- 1. Variables ---------- */
 :root {
-  /* Colors */
   --ink: #1a1a1a;
   --mute: #6f6b63;
   --line: #e6e1d7;
@@ -16,18 +13,15 @@
   --rose: #b8325a;
   --rose-soft: #f8e4ea;
 
-  /* Fonts */
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  /* Spacing */
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2.5rem;
 
-  /* Shapes and motion */
   --radius-arch: 999px 999px 4px 4px;
   --radius-sm: 2px;
   --transition: 200ms ease;
@@ -782,33 +776,14 @@ select.input-line {
   color: var(--mute);
 }
 
-.footer-colors {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.swatch {
-  width: 8px;
-  height: 8px;
-}
-
-.swatch-blue {
-  background: var(--blue);
-}
-
-.swatch-green {
-  background: var(--green);
-}
-
-.swatch-yellow {
-  background: var(--yellow);
-}
-
 /* ---------- 17. Tablet: 768px ---------- */
 @media (min-width: 768px) {
   .container {
     padding-inline: 2rem;
+  }
+
+  .hero {
+    padding-block: 3.5rem 2rem;
   }
 
   .header-inner {
@@ -819,12 +794,6 @@ select.input-line {
     grid-column: auto;
     order: 0;
     justify-self: center;
-  }
-
-  .hero {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: end;
-    padding-block: 3.5rem 2rem;
   }
 
   .kpi {
@@ -863,7 +832,15 @@ select.input-line {
   }
 }
 
-/* ---------- 18. Desktop: 1200px ---------- */
+/* ---------- 18. Laptop: 1024px ---------- */
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+}
+
+/* ---------- 19. Desktop: 1200px ---------- */
 @media (min-width: 1200px) {
   .container {
     padding-inline: 2.5rem;
@@ -878,7 +855,7 @@ select.input-line {
   }
 }
 
-/* ---------- 19. Reduced motion ---------- */
+/* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
