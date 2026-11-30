@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "nom": "Menthe verte",
+    "nomScientifique": "Mentha spicata",
+    "categorie": "Aromatique",
+    "exposition": "Mi-ombre",
+    "quantite": 8,
+    "prix": 15,
+    "image": "assets/images/menthe.jpg"
+  },
+  {
+    "id": "2",
+    "nom": "Basilic",
+    "nomScientifique": "Ocimum basilicum",
+    "categorie": "Aromatique",
+    "exposition": "Soleil",
+    "quantite": 3,
+    "prix": 12,
+    "image": "assets/images/basilic.jpg"
+  },
+  {
+    "id": "3",
+    "nom": "Romarin",
+    "nomScientifique": "Salvia rosmarinus",
+    "categorie": "Aromatique",
+    "exposition": "Soleil",
+    "quantite": 20,
+    "prix": 25,
+    "image": "assets/images/romarin.jpg"
+  },
+  {
+    "id": "4",
+    "nom": "Monstera",
+    "nomScientifique": "Monstera deliciosa",
+    "categorie": "Intérieur",
+    "exposition": "Mi-ombre",
+    "quantite": 6,
+    "prix": 180,
+    "image": "assets/images/monstera.jpg"
+  },
+  {
+    "id": "5",
+    "nom": "Pothos",
+    "nomScientifique": "Epipremnum aureum",
+    "categorie": "Intérieur",
+    "exposition": "Ombre",
+    "quantite": 14,
+    "prix": 60,
+    "image": "assets/images/pothos.jpg"
+  },
+  {
+    "id": "6",
+    "nom": "Citronnier",
+    "nomScientifique": "Citrus limon",
+    "categorie": "Arbre fruitier",
+    "exposition": "Soleil",
+    "quantite": 4,
+    "prix": 250,
+    "image": "assets/images/citronnier.jpg"
+  },
+  {
+    "id": "7",
+    "nom": "Figuier",
+    "nomScientifique": "Ficus carica",
+    "categorie": "Arbre fruitier",
+    "exposition": "Soleil",
+    "quantite": 10,
+    "prix": 220,
+    "image": "assets/images/figuier.jpg"
+  },
+  {
+    "id": "8",
+    "nom": "Grenadier",
+    "nomScientifique": "Punica granatum",
+    "categorie": "Arbre fruitier",
+    "exposition": "Soleil",
+    "quantite": 7,
+    "prix": 200,
+    "image": "assets/images/grenadier.jpg"
+  },
+  {
+    "id": "9",
+    "nom": "Aloe vera",
+    "nomScientifique": "Aloe barbadensis",
+    "categorie": "Succulente",
+    "exposition": "Soleil",
+    "quantite": 25,
+    "prix": 35,
+    "image": "assets/images/aloe-vera.png"
+  },
+  {
+    "id": "10",
+    "nom": "Echeveria",
+    "nomScientifique": "Echeveria elegans",
+    "categorie": "Succulente",
+    "exposition": "Soleil",
+    "quantite": 5,
+    "prix": 20,
+    "image": "assets/images/echeveria.jpg"
+  }
+]
