@@ -1,6 +1,7 @@
 import { fetchPlants } from "./api/plantsApi.js";
 import { renderPlants } from "./ui/renderPlants.js";
 import { setLoading, showError } from "./ui/feedback.js";
+import { initFormModal } from "./ui/formModal.js";
 
 async function init() {
     setLoading(true);
@@ -14,4 +15,5 @@ async function init() {
         setLoading(false);
     }
 }
+initFormModal();
 init();
