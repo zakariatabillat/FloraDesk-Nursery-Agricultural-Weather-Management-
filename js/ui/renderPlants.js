@@ -22,3 +22,10 @@ export function createPlantCard(plant) {
     li.prepend(image);
     return li;
 }
+export function renderPlants(plants){
+      const grid = document.getElementById("plant-grid");
+        plants.forEach(plant => {
+            const card = createPlantCard(plant);
+            grid.append(card);
+        });
+}
