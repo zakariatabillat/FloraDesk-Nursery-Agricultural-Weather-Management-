@@ -1,3 +1,4 @@
+import { nomRegex, latinRegex, quantiteRegex, prixRegex, imageRegex } from "../utils/validators.js";
 export function initFormModal() {
     const btn = document.getElementById('add-btn');
     const dialogue = document.getElementById('plant-dialog');
@@ -17,9 +18,14 @@ export function initFormModal() {
             quantite: document.getElementById("plant-quantite").value,
             prix: document.getElementById("plant-prix").value,
             image: document.getElementById("plant-image").value,
-        }
+        };
         console.log(info);
-        
+        console.log("nom", nomRegex.test(info.nom));
+        console.log("latin", latinRegex.test(info.nomScientifique));
+        console.log("quantite", quantiteRegex.test(info.quantite));
+        console.log("prix", prixRegex.test(info.prix));
+        console.log("image", imageRegex.test(info.image));
+
 
     });
 }
