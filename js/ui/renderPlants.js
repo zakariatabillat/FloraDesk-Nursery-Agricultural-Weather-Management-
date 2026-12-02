@@ -16,16 +16,18 @@ export function createPlantCard(plant) {
     quantity.className = "plant-quantity";
     li.append(quantity);
     const image = document.createElement("img");
-    image.src= plant.image;
-    image.alt= plant.nom;
-    image.className="plant-image";
+    image.src = plant.image;
+    image.alt = plant.nom;
+    image.className = "plant-image";
     li.prepend(image);
     return li;
 }
-export function renderPlants(plants){
-      const grid = document.getElementById("plant-grid");
-        plants.forEach(plant => {
-            const card = createPlantCard(plant);
-            grid.append(card);
-        });
+export function renderPlants(plants) {
+    const grid = document.getElementById("plant-grid");
+    plants.forEach(plant => {
+        const card = createPlantCard(plant);
+        grid.append(card);
+    });
+    const countPlants = document.getElementById('results-count');
+    countPlants.textContent = `${plants.length} plantes`;
 }
