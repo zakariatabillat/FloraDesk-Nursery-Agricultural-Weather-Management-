@@ -1,4 +1,28 @@
-import { nomRegex, latinRegex, quantiteRegex, prixRegex, imageRegex, validatePlant} from "../utils/validators.js";
+import { validatePlant } from "../utils/validators.js";
+const errorIds = {
+    nom: "plant-nom-error",
+    nomScientifique: "plant-latin-error",
+    categorie: "plant-categorie-error",
+    exposition: "plant-exposition-error",
+    quantite: "plant-quantite-error",
+    prix: "plant-prix-error",
+    image: "plant-image-error",
+};
+function clearFieldErrors() {
+    for (const key in errorIds) {
+        const errorEl = document.getElementById(errorIds[key]);
+        errorEl.textContent = "";
+    }
+}
+
+function showFieldErrors(errors){
+      for (const key in errors) {
+        const errorEl = document.getElementById(errorIds[key]);
+        errorEl.textContent = errors[key];
+    }
+}
+
+
 export function initFormModal() {
     const btn = document.getElementById('add-btn');
     const dialogue = document.getElementById('plant-dialog');
@@ -10,6 +34,7 @@ export function initFormModal() {
     const form = document.getElementById('plant-form');
     form.addEventListener('submit', (e) => {
         e.preventDefault();
+        clearFieldErrors();
         const info = {
             nom: document.getElementById("plant-nom").value,
             nomScientifique: document.getElementById("plant-latin").value,
@@ -20,12 +45,8 @@ export function initFormModal() {
             image: document.getElementById("plant-image").value,
         };
         console.log(info);
-        // console.log("nom", nomRegex.test(info.nom));
-        // console.log("latin", latinRegex.test(info.nomScientifique));
-        // console.log("quantite", quantiteRegex.test(info.quantite));
-        // console.log("prix", prixRegex.test(info.prix));
-        // console.log("image", imageRegex.test(info.image));
-        console.log(validatePlant(info));
+        const errors = validatePlant(info);
+        showFieldErrors(errors);
 
 
     });
