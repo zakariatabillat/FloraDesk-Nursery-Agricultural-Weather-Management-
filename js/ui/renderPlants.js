@@ -48,17 +48,23 @@ export function createPlantCard(plant) {
     body.className = "plant-body";
     body.append(plantRow, plantMeta, plantActions);
 
-    
     const image = document.createElement("img");
     image.src = plant.image;
     image.alt = plant.nom;
     image.className = "plant-img";
-
+    
     const media = document.createElement("div");
     media.className = "plant-media";
     media.append(image);
-
-   
+    if(plant.quantite <= 5){
+        const badge= document.createElement('span');
+        badge.className= "badge-critical";
+        badge.textContent= "Stock critique";
+        media.append(badge);
+        li.classList.add("is-critical");
+    }
+    
+    
     li.append(media, body);
 
     return li;
