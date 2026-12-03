@@ -69,8 +69,14 @@ export function initFormModal() {
         const card= e.target.closest('.plant-card');
         const id= Number(card.dataset.id);
         const plant= state.plants.find((p) => p.id===id );
-        console.log(plant);
-        
+        document.getElementById("plant-nom").value = plant.nom;
+        document.getElementById("plant-latin").value = plant.nomScientifique;
+        document.getElementById("plant-categorie").value = plant.categorie;
+        document.getElementById("plant-exposition").value = plant.exposition;
+        document.getElementById("plant-quantite").value = plant.quantite;
+        document.getElementById("plant-prix").value = plant.prix;
+        document.getElementById("plant-image").value = plant.image;
+        dialogue.showModal();
 
     });
-}
+} 
