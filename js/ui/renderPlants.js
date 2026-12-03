@@ -52,6 +52,7 @@ export function createPlantCard(plant) {
 }
 export function renderPlants(plants) {
     const grid = document.getElementById("plant-grid");
+    grid.replaceChildren();
     plants.forEach(plant => {
         const card = createPlantCard(plant);
         grid.append(card);

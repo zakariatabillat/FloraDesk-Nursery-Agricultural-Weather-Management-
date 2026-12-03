@@ -1,4 +1,7 @@
 import { validatePlant } from "../utils/validators.js";
+import { state } from "../state.js";
+import { renderPlants } from "./renderPlants.js";
+ 
 const errorIds = {
     nom: "plant-nom-error",
     nomScientifique: "plant-latin-error",
@@ -15,8 +18,8 @@ function clearFieldErrors() {
     }
 }
 
-function showFieldErrors(errors){
-      for (const key in errors) {
+function showFieldErrors(errors) {
+    for (const key in errors) {
         const errorEl = document.getElementById(errorIds[key]);
         errorEl.textContent = errors[key];
     }
@@ -44,10 +47,18 @@ export function initFormModal() {
             prix: document.getElementById("plant-prix").value,
             image: document.getElementById("plant-image").value,
         };
-        console.log(info);
         const errors = validatePlant(info);
         showFieldErrors(errors);
-
+        if (Object.keys(errors).length > 0) {
+            return;
+        }
+        info.quantite=Number(info.quantite);
+        info.prix=Number(info.prix.replace(",", "."));
+        info.id= Date.now();
+        state.plants.push(info);
+        renderPlants(state.plants);
+        form.reset();
+        dialogue.close();
 
     });
 }
