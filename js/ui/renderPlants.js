@@ -24,6 +24,19 @@ export function createPlantCard(plant) {
     const plantRow = document.createElement("div");
     plantRow.className = "plant-row";
     plantRow.append(h3, price);
+    const plantActions=document.createElement("div");
+    plantActions.className="plant-actions";
+    const editBtn=document.createElement("button");
+    editBtn.type="button";
+    editBtn.className="btn-link";
+    editBtn.textContent="Modifier";
+    editBtn.dataset.action="edit";
+    const deleteBtn=document.createElement("button");
+    deleteBtn.type="button";
+    deleteBtn.className="btn-link btn-muted";
+    deleteBtn.textContent="Supprimer";
+    deleteBtn.dataset.action="delete";
+    plantActions.append(editBtn, deleteBtn);
 
    
     const plantMeta = document.createElement("div");
@@ -33,7 +46,7 @@ export function createPlantCard(plant) {
    
     const body = document.createElement("div");
     body.className = "plant-body";
-    body.append(plantRow, plantMeta);
+    body.append(plantRow, plantMeta, plantActions);
 
     
     const image = document.createElement("img");
