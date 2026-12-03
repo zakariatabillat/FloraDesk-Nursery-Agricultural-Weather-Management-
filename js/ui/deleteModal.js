@@ -1,5 +1,6 @@
 import { state } from "../state.js";
 import { renderPlants } from "./renderPlants.js";
+import { renderKpis } from "./renderKpis.js";
 
 export function initDeleteModal() {
     let deletingId = null;
@@ -22,6 +23,7 @@ export function initDeleteModal() {
     okBtn.addEventListener('click', () =>{
         state.plants=state.plants.filter( (p) => p.id !== deletingId );
         renderPlants(state.plants);
+        renderKpis(state.plants);
         confirmDialog.close();
     });
 }

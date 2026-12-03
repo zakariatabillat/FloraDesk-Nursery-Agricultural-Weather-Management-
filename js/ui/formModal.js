@@ -1,6 +1,7 @@
 import { validatePlant } from "../utils/validators.js";
 import { state } from "../state.js";
 import { renderPlants } from "./renderPlants.js";
+import { renderKpis } from "./renderKpis.js";
 
 const errorIds = {
     nom: "plant-nom-error",
@@ -71,6 +72,7 @@ export function initFormModal() {
             state.plants.push(info);
         }
         renderPlants(state.plants);
+        renderKpis(state.plants);
         form.reset();
         dialogue.close();
     });
