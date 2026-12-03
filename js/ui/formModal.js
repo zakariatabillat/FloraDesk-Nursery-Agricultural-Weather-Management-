@@ -34,6 +34,8 @@ export function initFormModal() {
     btn.addEventListener('click', () => {
         editingId = null;
         title.textContent="Ajouter une plante";
+        form.reset();
+        clearFieldErrors();
         dialogue.showModal();
     });
     const closeX = document.getElementById('plant-dialog-close');
@@ -89,6 +91,7 @@ export function initFormModal() {
         document.getElementById("plant-prix").value = plant.prix;
         document.getElementById("plant-image").value = plant.image;
         title.textContent="Modifier la plante";
+        clearFieldErrors();
         dialogue.showModal();
     });
 } 
