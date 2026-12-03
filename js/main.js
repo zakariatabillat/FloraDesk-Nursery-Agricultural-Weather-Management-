@@ -3,6 +3,7 @@ import { renderPlants } from "./ui/renderPlants.js";
 import { setLoading, showError } from "./ui/feedback.js";
 import { initFormModal } from "./ui/formModal.js";
 import { state } from "./state.js";
+import { initDeleteModal } from "./ui/deleteModal.js";
 
 async function init() {
     setLoading(true);
@@ -17,4 +18,5 @@ async function init() {
     }
 }
 initFormModal();
+initDeleteModal()
 init();
