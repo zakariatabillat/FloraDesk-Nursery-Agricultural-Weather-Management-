@@ -2,7 +2,7 @@ export function createPlantCard(plant) {
    
     const li = document.createElement("li");
     li.className = "plant-card";
-
+    li.dataset.id=plant.id;
   
     const h3 = document.createElement("h3");
     h3.textContent = plant.nom;
