@@ -4,12 +4,13 @@ import { setLoading, showError } from "./ui/feedback.js";
 import { initFormModal } from "./ui/formModal.js";
 import { state } from "./state.js";
 import { initDeleteModal } from "./ui/deleteModal.js";
-
+import { renderKpis } from "./ui/renderKpis.js";
 async function init() {
     setLoading(true);
     try {
         state.plants = await fetchPlants();
         renderPlants(state.plants);
+        renderKpis(state.plants);
     } catch (error) {
         console.error('Fetch failed:', error.message);
         showError('Impossible de charger les plantes.');
@@ -18,5 +19,5 @@ async function init() {
     }
 }
 initFormModal();
-initDeleteModal()
+initDeleteModal();
 init();
