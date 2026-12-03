@@ -61,4 +61,16 @@ export function initFormModal() {
         dialogue.close();
 
     });
+    const grid=document.getElementById('plant-grid');
+    grid.addEventListener('click', (e)=>{
+        if(e.target.dataset.action !== "edit"){
+            return;        
+        }
+        const card= e.target.closest('.plant-card');
+        const id= Number(card.dataset.id);
+        const plant= state.plants.find((p) => p.id===id );
+        console.log(plant);
+        
+
+    });
 }

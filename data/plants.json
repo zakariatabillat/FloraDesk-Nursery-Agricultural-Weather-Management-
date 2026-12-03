@@ -1,6 +1,6 @@
 [
   {
-    "id": "1",
+    "id": 1,
     "nom": "Menthe verte",
     "nomScientifique": "Mentha spicata",
     "categorie": "Aromatique",
@@ -10,7 +10,7 @@
     "image": "assets/images/menthe.jpg"
   },
   {
-    "id": "2",
+    "id": 2,
     "nom": "Basilic",
     "nomScientifique": "Ocimum basilicum",
     "categorie": "Aromatique",
@@ -20,7 +20,7 @@
     "image": "assets/images/basilic.jpg"
   },
   {
-    "id": "3",
+    "id": 3,
     "nom": "Romarin",
     "nomScientifique": "Salvia rosmarinus",
     "categorie": "Aromatique",
@@ -30,7 +30,7 @@
     "image": "assets/images/romarin.jpg"
   },
   {
-    "id": "4",
+    "id": 4,
     "nom": "Monstera",
     "nomScientifique": "Monstera deliciosa",
     "categorie": "Intérieur",
@@ -40,7 +40,7 @@
     "image": "assets/images/monstera.jpg"
   },
   {
-    "id": "5",
+    "id": 5,
     "nom": "Pothos",
     "nomScientifique": "Epipremnum aureum",
     "categorie": "Intérieur",
@@ -50,7 +50,7 @@
     "image": "assets/images/pothos.jpg"
   },
   {
-    "id": "6",
+    "id": 6,
     "nom": "Citronnier",
     "nomScientifique": "Citrus limon",
     "categorie": "Arbre fruitier",
@@ -60,7 +60,7 @@
     "image": "assets/images/citronnier.jpg"
   },
   {
-    "id": "7",
+    "id": 7,
     "nom": "Figuier",
     "nomScientifique": "Ficus carica",
     "categorie": "Arbre fruitier",
@@ -70,7 +70,7 @@
     "image": "assets/images/figuier.jpg"
   },
   {
-    "id": "8",
+    "id": 8,
     "nom": "Grenadier",
     "nomScientifique": "Punica granatum",
     "categorie": "Arbre fruitier",
@@ -80,7 +80,7 @@
     "image": "assets/images/grenadier.jpg"
   },
   {
-    "id": "9",
+    "id": 9,
     "nom": "Aloe vera",
     "nomScientifique": "Aloe barbadensis",
     "categorie": "Succulente",
@@ -90,7 +90,7 @@
     "image": "assets/images/aloe-vera.png"
   },
   {
-    "id": "10",
+    "id": 10,
     "nom": "Echeveria",
     "nomScientifique": "Echeveria elegans",
     "categorie": "Succulente",
