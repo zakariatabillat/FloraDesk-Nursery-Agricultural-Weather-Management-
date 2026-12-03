@@ -28,10 +28,12 @@ function showFieldErrors(errors) {
 
 export function initFormModal() {
     let editingId = null;
+    const title=document.getElementById('plant-dialog-title');
     const btn = document.getElementById('add-btn');
     const dialogue = document.getElementById('plant-dialog');
     btn.addEventListener('click', () => {
         editingId = null;
+        title.textContent="Ajouter une plante";
         dialogue.showModal();
     });
     const closeX = document.getElementById('plant-dialog-close');
@@ -86,7 +88,7 @@ export function initFormModal() {
         document.getElementById("plant-quantite").value = plant.quantite;
         document.getElementById("plant-prix").value = plant.prix;
         document.getElementById("plant-image").value = plant.image;
+        title.textContent="Modifier la plante";
         dialogue.showModal();
-
     });
 } 
