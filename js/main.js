@@ -5,6 +5,7 @@ import { initFormModal } from "./ui/formModal.js";
 import { state } from "./state.js";
 import { initDeleteModal } from "./ui/deleteModal.js";
 import { renderKpis } from "./ui/renderKpis.js";
+import { initToolbar } from "./ui/toolbar.js";
 async function init() {
     setLoading(true);
     try {
@@ -19,5 +20,6 @@ async function init() {
     }
 }
 initFormModal();
+initToolbar();
 initDeleteModal();
 init();
