@@ -643,6 +643,10 @@ select.input-line {
   text-align: center;
 }
 
+.empty-state[hidden] {
+  display: none;
+}
+
 .empty-icon {
   display: flex;
   align-items: flex-end;

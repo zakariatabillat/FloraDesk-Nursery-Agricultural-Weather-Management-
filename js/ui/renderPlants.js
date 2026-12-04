@@ -16,10 +16,10 @@ export function createPlantCard(plant) {
     categorie.textContent = plant.categorie;
     categorie.className = "plant-category";
 
-    const latin=document.createElement('p');
-    latin.className="plant-latin";
-    latin.textContent=plant.nomScientifique;
-    
+    const latin = document.createElement('p');
+    latin.className = "plant-latin";
+    latin.textContent = plant.nomScientifique;
+
     const quantity = document.createElement("p");
     quantity.textContent = `Stock: ${plant.quantite}`;
     quantity.className = "plant-stock";
@@ -80,6 +80,14 @@ export function renderPlants(plants) {
         const card = createPlantCard(plant);
         grid.append(card);
     });
+
+    let word = "plantes";
+    if (plants.length <= 1) {
+        word = "plante";
+    }
     const countPlants = document.getElementById('results-count');
-    countPlants.textContent = `${plants.length} plantes`;
+    countPlants.textContent = `${plants.length} ${word}`;
+
+    const emptyState = document.getElementById('empty-state');
+    emptyState.hidden = plants.length > 0;
 }
