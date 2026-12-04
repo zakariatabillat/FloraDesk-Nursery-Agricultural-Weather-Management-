@@ -1,7 +1,7 @@
 import { getCoordinates, getForecast } from "../api/weatherApi.js";
 
 function getWateringTip(weather) {
-    if (weather.precipitation > 0) {
+    if (weather.precipitation >= 0.5) {
         return "Pluie en cours : pas d'arrosage aujourd'hui.";
     } else if (weather.temperature >= 30) {
         return "Forte chaleur : arrosez tôt le matin et le soir.";
@@ -36,7 +36,7 @@ function showWeather(name, weather) {
 
     document.getElementById('weather-temp').textContent = `${temp}°`;
     document.getElementById('weather-city').textContent = name;
-    document.getElementById('weather-details').textContent = `Vent ${wind} km/h · Pluie ${weather.precipitation} mm`;
+    document.getElementById('weather-details').textContent = `Vent ${wind} km/h · Précip. ${weather.precipitation} mm`;
     document.getElementById('weather-tip').textContent = getWateringTip(weather);
     document.getElementById('weather-icon').className = `ti ${getWeatherIcon(weather.code)}`;
 
@@ -47,16 +47,36 @@ function showWeather(name, weather) {
 export function initWeather() {
     const form = document.getElementById('weather-form');
     const cityInput = document.getElementById('city-input');
+    const loader = document.getElementById('weather-loader');
+    const errorBox = document.getElementById('weather-error');
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const city = cityInput.value.trim();
+
+        if (city === "") {
+            errorBox.textContent = "Entrez une ville.";
+            errorBox.hidden = false;
+            return;
+        }
+
+        loader.hidden = false;
+        errorBox.hidden = true;
+
         try {
             const coords = await getCoordinates(city);
             const weather = await getForecast(coords.latitude, coords.longitude);
-            showWeather(coords.name, weather)
+            showWeather(coords.name, weather);
+            cityInput.value = "";
         } catch (error) {
-            console.log(error.message);
+            if (error.name === "TypeError") {
+                errorBox.textContent = "Pas de connexion internet.";
+            } else {
+                errorBox.textContent = error.message;
+            }
+            errorBox.hidden = false;
+        } finally {
+            loader.hidden = true;
         }
     });
 }
