@@ -12,6 +12,24 @@ function getWateringTip(weather) {
     }
 }
 
+function getWeatherIcon(code) {
+    if (code === 0) {
+        return "ti-sun";
+    } else if (code <= 3) {
+        return "ti-cloud";
+    } else if (code <= 48) {
+        return "ti-cloud-fog";
+    } else if (code <= 67) {
+        return "ti-cloud-rain";
+    } else if (code <= 77) {
+        return "ti-snowflake";
+    } else if (code <= 82) {
+        return "ti-cloud-rain";
+    } else {
+        return "ti-cloud-storm";
+    }
+}
+
 function showWeather(name, weather) {
     const temp = Math.round(weather.temperature);
     const wind = Math.round(weather.wind);
@@ -20,6 +38,7 @@ function showWeather(name, weather) {
     document.getElementById('weather-city').textContent = name;
     document.getElementById('weather-details').textContent = `Vent ${wind} km/h · Pluie ${weather.precipitation} mm`;
     document.getElementById('weather-tip').textContent = getWateringTip(weather);
+    document.getElementById('weather-icon').className = `ti ${getWeatherIcon(weather.code)}`;
 
     const headerSpan = document.getElementById('header-weather').querySelector('span');
     headerSpan.textContent = `${temp}°`;
