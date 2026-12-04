@@ -1,7 +1,7 @@
 import { validatePlant } from "../utils/validators.js";
 import { state } from "../state.js";
-import { renderPlants } from "./renderPlants.js";
 import { renderKpis } from "./renderKpis.js";
+import { applyFilters } from "./toolbar.js";
 
 const errorIds = {
     nom: "plant-nom-error",
@@ -12,6 +12,7 @@ const errorIds = {
     prix: "plant-prix-error",
     image: "plant-image-error",
 };
+
 function clearFieldErrors() {
     for (const key in errorIds) {
         const errorEl = document.getElementById(errorIds[key]);
@@ -26,24 +27,27 @@ function showFieldErrors(errors) {
     }
 }
 
-
 export function initFormModal() {
     let editingId = null;
-    const title=document.getElementById('plant-dialog-title');
+    const title = document.getElementById('plant-dialog-title');
     const btn = document.getElementById('add-btn');
     const dialogue = document.getElementById('plant-dialog');
+    const form = document.getElementById('plant-form');
+    const closeX = document.getElementById('plant-dialog-close');
+    const annuler = document.getElementById('plant-cancel');
+    const grid = document.getElementById('plant-grid');
+
     btn.addEventListener('click', () => {
         editingId = null;
-        title.textContent="Ajouter une plante";
+        title.textContent = "Ajouter une plante";
         form.reset();
         clearFieldErrors();
         dialogue.showModal();
     });
-    const closeX = document.getElementById('plant-dialog-close');
-    const annuler = document.getElementById('plant-cancel');
+
     closeX.addEventListener('click', () => dialogue.close());
     annuler.addEventListener('click', () => dialogue.close());
-    const form = document.getElementById('plant-form');
+
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         clearFieldErrors();
@@ -71,12 +75,12 @@ export function initFormModal() {
             info.id = Date.now();
             state.plants.push(info);
         }
-        renderPlants(state.plants);
+        applyFilters();
         renderKpis(state.plants);
         form.reset();
         dialogue.close();
     });
-    const grid = document.getElementById('plant-grid');
+
     grid.addEventListener('click', (e) => {
         if (e.target.dataset.action !== "edit") {
             return;
@@ -92,8 +96,8 @@ export function initFormModal() {
         document.getElementById("plant-quantite").value = plant.quantite;
         document.getElementById("plant-prix").value = plant.prix;
         document.getElementById("plant-image").value = plant.image;
-        title.textContent="Modifier la plante";
+        title.textContent = "Modifier la plante";
         clearFieldErrors();
         dialogue.showModal();
     });
-} 
+}

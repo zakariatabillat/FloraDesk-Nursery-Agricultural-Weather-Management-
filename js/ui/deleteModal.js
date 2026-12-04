@@ -1,13 +1,14 @@
 import { state } from "../state.js";
-import { renderPlants } from "./renderPlants.js";
 import { renderKpis } from "./renderKpis.js";
+import { applyFilters } from "./toolbar.js";
 
 export function initDeleteModal() {
     let deletingId = null;
     const confirmDialog = document.getElementById('confirm-dialog');
     const cancelBtn = document.getElementById('confirm-cancel');
-    const okBtn=document.getElementById('confirm-ok');
+    const okBtn = document.getElementById('confirm-ok');
     const grid = document.getElementById('plant-grid');
+
     grid.addEventListener('click', (e) => {
         if (e.target.dataset.action !== "delete") {
             return;
@@ -17,14 +18,15 @@ export function initDeleteModal() {
         deletingId = id;
         confirmDialog.showModal();
     });
+
     cancelBtn.addEventListener('click', () => {
         confirmDialog.close();
     });
-    okBtn.addEventListener('click', () =>{
-        state.plants=state.plants.filter( (p) => p.id !== deletingId );
-        renderPlants(state.plants);
+
+    okBtn.addEventListener('click', () => {
+        state.plants = state.plants.filter((p) => p.id !== deletingId);
+        applyFilters();
         renderKpis(state.plants);
         confirmDialog.close();
     });
 }
-
