@@ -11,3 +11,27 @@ export function filterByCategory(plants, category) {
         return plants.filter((p) => p.categorie === category);
     }
 }
+
+export function sortPlants(plants, sortValue) {
+    if (sortValue === "default") {
+        return plants;
+    }
+    if (sortValue === "name-asc") {
+        return plants.sort((a, b) => a.nom.localeCompare(b.nom));
+    }
+    if (sortValue === "name-desc") {
+        return plants.sort((a, b) => b.nom.localeCompare(a.nom));
+    }
+    if (sortValue === "price-asc") {
+        return plants.sort((a, b) => a.prix - b.prix);
+    }
+    if (sortValue === "price-desc") {
+        return plants.sort((a, b) => b.prix - a.prix);
+    }
+    if (sortValue === "qty-asc") {
+        return plants.sort((a, b) => a.quantite - b.quantite);
+    }
+    if (sortValue === "qty-desc") {
+        return plants.sort((a, b) => b.quantite - a.quantite);
+    }
+}
