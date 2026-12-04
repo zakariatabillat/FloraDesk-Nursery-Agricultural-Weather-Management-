@@ -16,6 +16,10 @@ export function createPlantCard(plant) {
     categorie.textContent = plant.categorie;
     categorie.className = "plant-category";
 
+    const latin=document.createElement('p');
+    latin.className="plant-latin";
+    latin.textContent=plant.nomScientifique;
+    
     const quantity = document.createElement("p");
     quantity.textContent = `Stock: ${plant.quantite}`;
     quantity.className = "plant-stock";
@@ -46,7 +50,7 @@ export function createPlantCard(plant) {
 
     const body = document.createElement("div");
     body.className = "plant-body";
-    body.append(plantRow, plantMeta, plantActions);
+    body.append(plantRow, latin, plantMeta, plantActions);
 
     const image = document.createElement("img");
     image.src = plant.image;
